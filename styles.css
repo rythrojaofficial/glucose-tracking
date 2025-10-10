@@ -48,7 +48,7 @@ fieldset{
     border: none;    
     display: grid;
     box-shadow: 0 4px 120px rgba(0, 0, 0, 0.08);
-    padding: 24px;
+    padding: 15px;
 }
 fieldset > label{
     font-size: 1.05rem;
@@ -62,6 +62,7 @@ input{
     line-height: 1.25rem;
     background-color: var(--light-gray);
     border-radius: var(--border-radius);
+    /* width: 1fr; */
 }
 input[type="radio"],
 input[type="checkbox"]{
@@ -115,7 +116,7 @@ a {
         font-weight: bold;
         text-decoration: none;
     }
-    .text-links a :hover{
+    .text-links a:hover{
         text-decoration: underline;
         color: var(--links-hover)
     }
@@ -159,24 +160,50 @@ a {
 }
 fieldset:has(input[name="Date"]){
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: 1fr 1fr;
     row-gap: 1rem;
+}
+input[name="Date"]{
+    grid-column: 1 / span 2;
+    width: 100%;
 }
 input[name="Hour"]{
     grid-column-start: 1;
+    width: 100%;
+}
+input[name="Minute"]{
+    grid-column-start: 2;
+    width: 100%;
 }
 div[name="am/pm?"]{
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column-start: 1;
+    grid-column-end: 3;
+    /* width: 100% */
 }
 
 
 div[name="Status"]{
     display: grid;
     grid-template-columns: auto;
+    -ms-grid-column-span: 2;
+}
+input[name="Hour"],
+input[name="Minute"]{
+    /* width: 20%; */
 }
 
-@media screen and (min-width: 650px){
+@media screen and (min-width: 500px){
+    input[name="Date"]{
+        grid-column: 1 / span 1;
+    }
     div[name="Status"]{
-        grid-template-columns: auto auto;
+        grid-template-columns: 1fr 1fr;
+    }
+    div[name="am/pm?"]{
+        grid-column-start: 2;
+        column-span: 1;
     }
 }
+
