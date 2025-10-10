@@ -108,7 +108,7 @@ sections.push(what);
 let title = "Glucose Tracking";
 let wednesdayBonus = {
   method: "POST",
-  action: 'https://script.google.com/macros/s/AKfycbyXtos7msA_N4k3CKLmIeZDvte970v92jL8vhOZcB1MslP5Mw8GgEC-fb9NxtEm281xSg/exec', // check this
+  action: 'https://script.google.com/a/macros/mercenarytricking.com/s/AKfycbyRnit_5u3SAMbfxakZMPfXiXRz8StlKO33YIsagMPsrrAEkKZOcD918yCdEzQd3UhcuQ/exec', // check this
   styleSheet: "./test.css", // check this
   font: "https://fonts.google.com/specimen/Fira+Sans?stroke=Sans+Serif",
   title: title,
