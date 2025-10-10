@@ -62,7 +62,7 @@ let what = [
     {
     // What neighborhood/area are you leaving from
     question: "mg/DL",
-    name: "blood sugar", // if necessary
+    name: "mg/DL", // if necessary
     label: "mg/DL", // if necessary label
     placeholder: "", // if necessary
     description: "", // if necessary
