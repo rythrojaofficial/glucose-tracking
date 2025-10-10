@@ -88,7 +88,7 @@ let what = [
         "before bedtime",
         "other: specify below"
     ], // if necessary from type
-    required: true, // true or false
+    required: false, // true or false
   },
   {
     question: "Notes",
