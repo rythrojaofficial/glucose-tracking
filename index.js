@@ -198,19 +198,42 @@ let finger = document.getElementById('select-finger');
 let hand = document.getElementById('option  right hand?');
 let side = document.getElementById('option  inner side?');
 
+
+// console.log(fingersArray)
+
 updateFinger();
 
 let pokedArray = [
-  finger, hand, side
+  hand, side
 ]
+let fingersArray = [
+  'index',
+  'middle',
+  'ring',
+  'pinky'
+];
+fingersArray = fingersArray.map( fin =>{
+  return document.getElementById(`option finger ${fin}`)
+})
+fingersArray.forEach( fin =>{
+  pokedArray.push(fin)
+})
+
 
 pokedArray.forEach(el =>{
   el.addEventListener('change', updateFinger)
 })
 
 function updateFinger(){
+  let whichFinger;
+  if (!document.querySelector('[name="finger"]:checked')){
+    whichFinger = 'index'
+  }else{whichFinger = document.querySelector('[name="finger"]:checked').value;
+  }
   let whichHand;
   let whichSide;
+
+  
   
 
   if(hand.checked){
@@ -221,7 +244,7 @@ function updateFinger(){
     whichSide = 'inner';
   }else whichSide = 'outer';
 
-  let fingerPokedValue = `${whichHand} ${finger.value}; ${whichSide} side`;
+  let fingerPokedValue = `${whichHand} ${whichFinger}; ${whichSide} side`;
 
   poked.value = fingerPokedValue;
 //   console.log({

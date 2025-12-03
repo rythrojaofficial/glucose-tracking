@@ -194,6 +194,15 @@ input[name="Minute"]{
     /* width: 20%; */
 }
 
+/* finger select input */
+[name="finger"]{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+#poke-info:nth-child(2){
+    background-color: blue;
+}
+
 @media screen and (min-width: 500px){
     input[name="Date"]{
         grid-column: 1 / span 1;
@@ -204,6 +213,9 @@ input[name="Minute"]{
     div[name="am/pm?"]{
         grid-column-start: 2;
         column-span: 1;
+    }
+    [name="finger"]{
+        grid-template-columns: repeat(4, 5rem);
     }
 }
 
