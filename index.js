@@ -56,6 +56,66 @@ let when = [
 
 sections.push(when);
 
+let where = [
+  { legend: 'Poke info' },
+    {
+    // What neighborhood/area are you leaving from
+    question: "finger",
+    value: 'index',
+    name: "finger", // if necessary
+    label: "", // if necessary label
+    placeholder: "", // if necessary
+    description: "", // if necessary
+    type: "radio", // text, name, email, number, checkbox, date, select, radio
+    appendedOptions: [
+      'index',
+      'middle',
+      'ring',
+      'pinky',
+    ], // if necessary from type
+    required: false, // true or false
+  },
+  {
+    // What neighborhood/area are you leaving from
+    question: "",
+    name: "", // if necessary
+    label: "", // if necessary label
+    placeholder: "", // if necessary
+    description: "", // if necessary
+    type: "checkbox", // text, name, email, number, checkbox, date, select, radio
+    appendedOptions: [
+      'right hand?'
+    ], // if necessary from type
+    required: false, // true or false
+  },
+  {
+    // What neighborhood/area are you leaving from
+    question: "",
+    name: "", // if necessary
+    label: "", // if necessary label
+    placeholder: "", // if necessary
+    description: "", // if necessary
+    type: "checkbox", // text, name, email, number, checkbox, date, select, radio
+    appendedOptions: [
+      'inner side?'
+    ], // if necessary from type
+    required: false, // true or false
+  },
+  {
+    // What neighborhood/area are you leaving from
+    question: "finger poked",
+    name: "finger poked", // if necessary
+    label: "finger poked", // if necessary label
+    placeholder: "", // if necessary
+    description: "", // if necessary
+    type: "text", // text, name, email, number, checkbox, date, select, radio
+    appendedOptions: [], // if necessary from type
+    required: true, // true or false
+  },
+]
+
+
+sections.push(where)
 let what = [
   { legend: "Read Info" },
   
@@ -131,3 +191,46 @@ let twelveHour = today.getHours();
     hour.value = twelveHour;
 let minute = document.querySelector('[name="Minute"]');
     minute.value = today.getMinutes();
+
+
+let poked = document.querySelector('[name="finger poked"]');
+let finger = document.getElementById('select-finger');
+let hand = document.getElementById('option  right hand?');
+let side = document.getElementById('option  inner side?');
+
+updateFinger();
+
+let pokedArray = [
+  finger, hand, side
+]
+
+pokedArray.forEach(el =>{
+  el.addEventListener('change', updateFinger)
+})
+
+function updateFinger(){
+  let whichHand;
+  let whichSide;
+  
+
+  if(hand.checked){
+    whichHand = 'right'
+  }else whichHand = 'left';
+
+  if(side.checked){
+    whichSide = 'inner';
+  }else whichSide = 'outer';
+
+  let fingerPokedValue = `${whichHand} ${finger.value}; ${whichSide} side`;
+
+  poked.value = fingerPokedValue;
+//   console.log({
+//   poked: poked,
+//   finger: finger,
+//   hand: hand,
+//   side: side
+// })
+}
+
+
+
