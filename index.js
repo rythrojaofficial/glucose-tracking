@@ -7,7 +7,6 @@ let when = [
   { legend: "Read Day/Time" },
   
     {
-    // What neighborhood/area are you leaving from
     question: "Date",
     name: "Date", // if necessary
     label: "", // if necessary label
@@ -191,12 +190,17 @@ let twelveHour = today.getHours();
     hour.value = twelveHour;
 let minute = document.querySelector('[name="Minute"]');
     minute.value = today.getMinutes();
+let amOfAmPm = document.getElementById('option am/pm? AM');
+amOfAmPm.checked = true;
 
 
 let poked = document.querySelector('[name="finger poked"]');
 let finger = document.getElementById('select-finger');
 let hand = document.getElementById('option  right hand?');
 let side = document.getElementById('option  inner side?');
+
+let statusFasted = document.getElementById('option Status fasted overnight');
+statusFasted.checked  = true;
 
 
 // console.log(fingersArray)
